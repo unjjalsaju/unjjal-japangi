@@ -855,6 +855,20 @@ img,svg{display:block;}
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;}
   .blurred{filter:blur(6px);}
 }
+.viral-card{background:linear-gradient(180deg,#FFF6E6,#FBEBD0);border:1.5px solid var(--gold);border-radius:16px;padding:15px 12px 13px;margin:0 0 12px;text-align:center;}
+.viral-card .v-kicker{font-size:10.5px;font-weight:800;letter-spacing:.12em;color:var(--gold-text);margin:0 0 3px;}
+.viral-card .v-title{font-family:var(--font-serif);font-size:17px;font-weight:700;color:var(--burgundy);margin:0 0 4px;line-height:1.4;}
+.viral-card .btn{width:100%;margin-top:8px;}
+.viral-card .v-fine{font-size:10.5px;color:var(--muted);margin:9px 0 0;line-height:1.5;}
+.invite-banner{margin:0 0 12px;padding:13px 12px;border-radius:14px;background:#FFF3F0;border:1.5px solid #E7B7AC;text-align:center;}
+.invite-banner b{display:block;font-family:var(--font-serif);font-size:16px;color:var(--burgundy);line-height:1.4;}
+.invite-banner span{display:block;font-size:12px;color:var(--ink-soft);line-height:1.6;margin-top:4px;}
+.invite-banner em{font-style:normal;font-weight:800;color:var(--burgundy);}
+.card-modal{position:fixed;inset:0;z-index:95;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(11,22,19,.96);padding:16px;text-align:center;overflow:auto;}
+.card-modal img{width:min(84vw,400px);height:auto;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.5);}
+.card-modal p{color:#F1D9A6;font-size:14px;font-weight:700;margin:0;line-height:1.5;}
+.card-modal .cm-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;}
+.card-modal .btn-ghost{color:#F1D9A6;border-color:rgba(241,217,166,.5);}
 </style>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script><script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -3486,6 +3500,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = SajuEngine
       '<ul class="cta-list">' + ctaList + '</ul>' +
       '<a class="btn btn-primary cta-report" href="' + REPORT_URL + '" target="_blank" rel="noopener noreferrer">당근 채팅으로 100페이지 리포트 받기 <span class="arr" aria-hidden="true">→</span></a>' +
       '<p class="cta-fine">당근 앱이 열리면 운짤사주 프로필 아래 <b>채팅하기</b>를 눌러 주세요 · 내 생년월일이 복사돼 있어 붙여넣기만 하면 돼요</p></section>' +
+      viralCardHTML(res) +
       '<div class="share-row">' +
       '<button type="button" id="share-btn" class="btn btn-gold">📋 결과 공유하기 (문구+링크 복사)</button>' +
       '<button type="button" id="again-btn" class="btn btn-ghost">🎰 다시 뽑기</button>' +
@@ -3623,6 +3638,238 @@ if (typeof module !== 'undefined' && module.exports) module.exports = SajuEngine
   initSelects('p2');
   updateLunarUI('p1');
   updateLunarUI('p2');
+
+  /* ============================================================
+     바이럴 — 궁합 초대 링크 · 일주 카드 이미지 (2026-12-28)
+     ============================================================ */
+  var SITE_BASE = (location.protocol === 'https:' && /vercel\.app$|unjjal/.test(location.hostname)) ? location.origin + '/' : 'https://unjjal-japangi.vercel.app/';
+  SHARE_URL = SITE_BASE + '?utm_source=share&utm_medium=social&utm_campaign=result';
+  var CARD_SERIF = '"Noto Serif CJK KR","Noto Serif KR","Nanum Myeongjo","AppleMyungjo","Batang",serif';
+  var CARD_SANS = '"Pretendard","Apple SD Gothic Neo","Noto Sans CJK KR","Noto Sans KR","Malgun Gothic",sans-serif';
+
+  function inviteCode(inp) {
+    var h = (inp.hourBranch === null || inp.hourBranch === undefined || inp.hourBranch === '') ? 'x' : inp.hourBranch;
+    return [inp.gender === 'f' ? 'f' : 'm', inp.year, inp.month, inp.day, inp.calendar === 'lunar' ? 'l' : 's', inp.leap ? 1 : 0, h].join('-');
+  }
+  function parseInvite(code) {
+    var a = String(code || '').split('-');
+    if (a.length !== 7) return null;
+    var y = parseInt(a[1], 10), m = parseInt(a[2], 10), d = parseInt(a[3], 10);
+    if (!(a[0] === 'f' || a[0] === 'm') || !(y >= 1930 && y <= 2026) || !(m >= 1 && m <= 12) || !(d >= 1 && d <= 31) || !(a[4] === 's' || a[4] === 'l')) return null;
+    var h = a[6] === 'x' ? null : parseInt(a[6], 10);
+    if (h !== null && !(h >= 0 && h <= 11)) h = null;
+    return { gender: a[0], year: y, month: m, day: d, calendar: a[4] === 'l' ? 'lunar' : 'solar', leap: a[5] === '1', hourBranch: h };
+  }
+  function inviteUrl(inp) {
+    return SITE_BASE + '?utm_source=invite&utm_medium=share&utm_campaign=gunghap&i=' + inviteCode(inp);
+  }
+  function myChart(res) { return res.type === 'couple' ? res.chart1 : res.chart; }
+  function pillarKo(c) {
+    var s = c.dayPillarStr;
+    return E.STEM_KO[E.STEMS.indexOf(s.charAt(0))] + E.BRANCH_KO[E.BRANCHES.indexOf(s.charAt(1))];
+  }
+  function viralCardHTML(res) {
+    var couple = res.type === 'couple';
+    return '<section class="viral-card">' +
+      '<p class="v-kicker">친구랑 같이 보면 2배 재밌어요</p>' +
+      '<h3 class="v-title">' + (couple ? '우리 궁합, 카드 한 장으로 자랑하기' : '내 생일 넣어 둔 궁합 링크 보내기') + '</h3>' +
+      (couple
+        ? '<button type="button" id="card-btn" class="btn btn-primary">🖼 우리 궁합 카드 이미지 만들기</button>' +
+          '<button type="button" id="invite-btn" class="btn btn-gold">💘 다른 친구에게도 궁합 초대 보내기</button>'
+        : '<button type="button" id="invite-btn" class="btn btn-primary">💘 친구·애인에게 궁합 초대 보내기</button>' +
+          '<button type="button" id="card-btn" class="btn btn-gold">🖼 내 일주 카드 이미지 만들기</button>') +
+      '<p class="v-fine">초대 링크에는 내 생년월일이 담겨요. 받은 사람이 자기 생일만 넣으면 둘의 궁합 점수가 바로 나와요.</p>' +
+      '</section>';
+  }
+
+  function shareInvite(res) {
+    var c = myChart(res);
+    var url = inviteUrl(res.in1);
+    var text = '나랑 궁합 봐 볼래? 💘\n내 생일은 이미 넣어 놨어. 네 생일만 넣으면 우리 궁합 점수가 바로 나와 (무료·30초)\n(나는 ' + c.dayPillarStr + ' ' + pillarKo(c) + '일주)';
+    var all = text + '\n👉 ' + url;
+    function fallback() {
+      copyText(all).then(function (ok) {
+        if (ok) showToast('궁합 초대 링크가 복사됐어요! 카톡에 붙여넣어 보내 보세요.');
+        else {
+          P('copy-fallback-text').value = all;
+          P('copy-fallback').hidden = false;
+          try { P('copy-fallback-text').focus(); P('copy-fallback-text').select(); } catch (e) { }
+        }
+      });
+    }
+    if (navigator.share) {
+      navigator.share({ title: '운짤 사주자판기 · 우리 궁합', text: text, url: url })
+        .catch(function (e) { if (!e || e.name !== 'AbortError') fallback(); });
+      return;
+    }
+    fallback();
+  }
+
+  function wrapLines(x, text, maxW) {
+    var out = [], line = '';
+    var words = String(text).split(' ');
+    for (var i = 0; i < words.length; i++) {
+      var w = words[i];
+      var test = line ? line + ' ' + w : w;
+      if (x.measureText(test).width <= maxW) { line = test; continue; }
+      if (line) out.push(line);
+      if (x.measureText(w).width <= maxW) { line = w; continue; }
+      line = '';
+      for (var j = 0; j < w.length; j++) {
+        var t2 = line + w.charAt(j);
+        if (x.measureText(t2).width > maxW && line) { out.push(line); line = w.charAt(j); } else line = t2;
+      }
+    }
+    if (line) out.push(line);
+    return out;
+  }
+  function drawLines(x, text, cx, y0, lh, maxW, maxN) {
+    var ls = wrapLines(x, text, maxW);
+    if (ls.length > maxN) { ls = ls.slice(0, maxN); ls[maxN - 1] = ls[maxN - 1].replace(/.{1}$/, '…'); }
+    for (var i = 0; i < ls.length; i++) x.fillText(ls[i], cx, y0 + i * lh);
+    return ls.length;
+  }
+  function rr(x, l, t, w, h, r) {
+    x.beginPath(); x.moveTo(l + r, t);
+    x.arcTo(l + w, t, l + w, t + h, r); x.arcTo(l + w, t + h, l, t + h, r);
+    x.arcTo(l, t + h, l, t, r); x.arcTo(l, t, l + w, t, r); x.closePath();
+  }
+  function drawSingleCard(x, res, W) {
+    var c = res.chart, S = c.scores;
+    x.fillStyle = '#574840'; x.font = '700 40px ' + CARD_SANS; x.fillText('나는', W / 2, 215);
+    x.fillStyle = '#6E1E2B'; x.font = '700 190px ' + CARD_SERIF; x.fillText(c.dayPillarStr, W / 2, 410);
+    x.font = '700 64px ' + CARD_SERIF; x.fillText(pillarKo(c) + '일주', W / 2, 495);
+    x.fillStyle = '#8A641A'; x.font = '800 40px ' + CARD_SANS; x.fillText('“' + c.dayMaster.title + '” 같은 사람', W / 2, 568);
+    x.fillStyle = '#2A201C'; x.font = '500 33px ' + CARD_SANS;
+    drawLines(x, c.dayMaster.text, W / 2, 632, 48, W - 240, 2);
+    x.fillStyle = '#857468'; x.font = '800 27px ' + CARD_SANS; x.fillText('2027 정미년 4대 운세', W / 2, 762);
+    var rows = [['재물', S.wealth, '#B0802F'], ['문서', S.document, '#3D6B8C'], ['귀인', S.noble, '#C24A3A'], ['안정', S.stability, '#3F7A52']];
+    x.textAlign = 'left';
+    for (var k = 0; k < 4; k++) {
+      var yy = 812 + k * 58;
+      x.fillStyle = '#574840'; x.font = '800 31px ' + CARD_SANS; x.fillText(rows[k][0], 160, yy + 11);
+      x.fillStyle = '#EADBC0'; rr(x, 260, yy - 14, 540, 28, 14); x.fill();
+      x.fillStyle = rows[k][2]; rr(x, 260, yy - 14, Math.max(28, 540 * rows[k][1] / 100), 28, 14); x.fill();
+      x.fillStyle = '#2A201C'; x.font = '800 31px ' + CARD_SANS; x.fillText(rows[k][1] + '점', 830, yy + 11);
+    }
+    x.textAlign = 'center';
+    x.fillStyle = '#6E1E2B'; x.font = '700 31px ' + CARD_SERIF;
+    drawLines(x, c.headline.line, W / 2, 1066, 44, W - 220, 2);
+  }
+  function drawCoupleCard(x, res, W) {
+    var A = res.chart1, B = res.chart2, comp = res.comp;
+    x.fillStyle = '#574840'; x.font = '700 40px ' + CARD_SANS; x.fillText('우리 궁합 점수', W / 2, 220);
+    x.fillStyle = '#6E1E2B'; x.font = '700 220px ' + CARD_SERIF; x.fillText(comp.score + '점', W / 2, 445);
+    x.fillStyle = '#8A641A'; x.font = '800 46px ' + CARD_SANS; x.fillText(comp.grade, W / 2, 525);
+    x.fillStyle = '#6E1E2B'; x.font = '700 118px ' + CARD_SERIF;
+    x.fillText(A.dayPillarStr, W / 2 - 240, 700); x.fillText(B.dayPillarStr, W / 2 + 240, 700);
+    x.fillStyle = '#C24A3A'; x.font = '700 76px ' + CARD_SANS; x.fillText('♥', W / 2, 690);
+    x.fillStyle = '#574840'; x.font = '700 33px ' + CARD_SANS;
+    x.fillText('나 · ' + pillarKo(A) + '일주', W / 2 - 240, 760); x.fillText('상대 · ' + pillarKo(B) + '일주', W / 2 + 240, 760);
+    x.fillStyle = '#2A201C'; x.font = '500 33px ' + CARD_SANS;
+    var n = drawLines(x, '✓ ' + plain(comp.good[0] || ''), W / 2, 860, 48, W - 220, 3);
+    x.fillStyle = '#8C3A2C';
+    drawLines(x, '! ' + plain(comp.warn[0] || ''), W / 2, 880 + n * 48, 48, W - 220, 2);
+  }
+  function drawCard(res) {
+    var W = 1080, H = 1350;
+    var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    var x = cv.getContext('2d');
+    var g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#FBF4E6'); g.addColorStop(1, '#F1E2C4');
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    x.strokeStyle = '#C59B43'; x.lineWidth = 6; x.strokeRect(36, 36, W - 72, H - 72);
+    x.strokeStyle = 'rgba(197,155,67,.5)'; x.lineWidth = 2; x.strokeRect(54, 54, W - 108, H - 108);
+    x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+    x.fillStyle = '#8A641A'; x.font = '800 30px ' + CARD_SANS;
+    x.fillText('운짤 사주자판기 · 2027 정미년', W / 2, 130);
+    if (res.type === 'couple') drawCoupleCard(x, res, W); else drawSingleCard(x, res, W);
+    x.fillStyle = '#6E1E2B'; x.fillRect(54, H - 200, W - 108, 146);
+    x.fillStyle = '#F6E3B8'; x.font = '700 38px ' + CARD_SERIF;
+    x.fillText('나도 30초 무료로 뽑아 보기', W / 2, H - 130);
+    x.fillStyle = '#FFFFFF'; x.font = '700 32px ' + CARD_SANS;
+    x.fillText(SITE_BASE.replace(/^https?:\/\//, '').replace(/\/$/, ''), W / 2, H - 80);
+    return cv;
+  }
+  function ensureCardModal() {
+    if (P('card-modal')) return;
+    var d = document.createElement('div');
+    d.id = 'card-modal'; d.className = 'card-modal'; d.hidden = true;
+    d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
+    d.innerHTML = '<p>이미지를 길게 눌러 저장하거나, 아래 버튼을 눌러 주세요</p>' +
+      '<img id="card-modal-img" alt="내 사주 카드 이미지">' +
+      '<div class="cm-btns">' +
+      '<button type="button" id="card-modal-share" class="btn btn-gold" hidden>📤 카톡·인스타로 공유</button>' +
+      '<a id="card-modal-dl" class="btn btn-primary" download="unjjal-saju-card.png" href="#">⬇ 이미지 저장</a>' +
+      '<button type="button" id="card-modal-close" class="btn btn-ghost">닫기</button>' +
+      '</div>';
+    document.body.appendChild(d);
+    P('card-modal-close').addEventListener('click', function () { d.hidden = true; });
+  }
+  function showCard(res) {
+    ensureCardModal();
+    var run = function () {
+      var cv = drawCard(res);
+      var url = cv.toDataURL('image/png');
+      P('card-modal-img').src = url;
+      P('card-modal-dl').href = url;
+      var sb = P('card-modal-share');
+      sb.hidden = true;
+      P('card-modal').hidden = false;
+      if (cv.toBlob && window.File && navigator.share && navigator.canShare) {
+        cv.toBlob(function (blob) {
+          if (!blob) return;
+          var file = new File([blob], 'unjjal-saju-card.png', { type: 'image/png' });
+          if (!navigator.canShare({ files: [file] })) return;
+          sb.hidden = false;
+          sb.onclick = function () {
+            navigator.share({ files: [file], title: '운짤 사주자판기', text: '나도 30초 무료 사주 뽑기 👉 ' + SITE_BASE }).catch(function () { });
+          };
+        }, 'image/png');
+      }
+    };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(run, run); else run();
+  }
+  P('view-result').addEventListener('click', function (ev) {
+    var t = ev.target && ev.target.closest ? ev.target.closest('#invite-btn,#card-btn') : null;
+    if (!t || !state.result) return;
+    sfxClick();
+    if (t.id === 'invite-btn') shareInvite(state.result); else showCard(state.result);
+  });
+
+  function applyInvite() {
+    var q = null;
+    try { q = new URLSearchParams(location.search).get('i'); } catch (e) { return; }
+    var inv = parseInvite(q);
+    if (!inv) return;
+    var ch = E.analyze({ gender: inv.gender, calendar: inv.calendar, year: inv.year, month: inv.month, day: inv.day, leap: inv.leap, hourBranch: inv.hourBranch, concern: 'love' });
+    if (!ch || ch.error) return;
+    state.menu = 'gunghap';
+    Array.prototype.forEach.call(document.querySelectorAll('.can'), function (b) {
+      var on = b.getAttribute('data-menu') === 'gunghap';
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    applyMenu();
+    var gr = P('p2-g-' + inv.gender); if (gr) gr.checked = true;
+    state.p2Touched = true;
+    var cr = P('p2-cal-' + inv.calendar); if (cr) cr.checked = true;
+    P('p2-year').value = String(inv.year);
+    P('p2-month').value = String(inv.month);
+    updateLunarUI('p2');
+    if (inv.leap && !P('p2-leap').disabled) P('p2-leap').checked = true;
+    refreshDays('p2');
+    P('p2-day').value = String(inv.day);
+    P('p2-hour').value = inv.hourBranch === null ? '' : String(inv.hourBranch);
+    var t2 = document.querySelector('#p2-card .person-title');
+    if (t2) t2.textContent = '초대한 친구 생년월일 (자동 입력됨)';
+    var bn = document.createElement('div');
+    bn.className = 'invite-banner';
+    bn.innerHTML = '<b>💘 ' + esc(ch.dayPillarStr + ' ' + pillarKo(ch)) + '일주 친구가 궁합 초대를 보냈어요!</b>' +
+      '<span>친구 생일은 이미 들어가 있어요.<br>내 성별 → 내 생년월일만 넣고 <em>뽑기 시작</em>을 누르면 우리 궁합 점수가 나와요.</span>';
+    var step1 = P('step1');
+    step1.parentNode.insertBefore(bn, step1);
+  }
+  applyInvite();
 })();
 
 </script>
