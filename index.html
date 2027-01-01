@@ -1079,9 +1079,9 @@ img,svg{display:block;}
           </div>
 
           <!-- 운짤사주 공식 랜딩 바로가기 -->
-          <a class="landing-link" id="machine-landing" href="https://www.daangn.com/kr/local-profile/nugsyw8qryb8/" target="_blank" rel="noopener noreferrer">
+          <a class="landing-link" id="machine-landing" href="https://unjjal.com/?utm_source=japangi&utm_medium=referral&utm_campaign=top" target="_blank" rel="noopener noreferrer">
             <svg class="landing-seal" aria-hidden="true"><use href="#unjjal-seal"></use></svg>
-            <span class="landing-txt"><b>당근 채팅으로 운짤사주 상담하기</b><small>당근 앱 → 운짤사주 → 채팅하기</small></span>
+            <span class="landing-txt"><b>운짤사주 사주몰 바로가기</b><small>100페이지 사주 분석지 · 생년월일 넣고 바로 주문</small></span>
             <span class="landing-arr" aria-hidden="true">→</span>
           </a>
         </div>
@@ -1106,11 +1106,11 @@ img,svg{display:block;}
           </video>
           <p class="host-tag">운짤사주 호스트 · 2027 정미년 리포트 전달</p>
         </div>
-        <div class="host-bubble" role="note"><span class="hb-name">운짤사주 호스트</span>여기 있어요! 아래 창을 왼쪽으로 넘기면서 보시고, 더 궁금하시면 아래 버튼 눌러서 당근 채팅으로 생년월일만 보내 주세요.</div>
+        <div class="host-bubble" role="note"><span class="hb-name">운짤사주 호스트</span>여기 있어요! 아래 창을 왼쪽으로 넘기면서 보시고, 더 궁금하시면 아래 버튼 눌러서 사주몰에서 100페이지 분석지를 신청해 주세요.</div>
         <div class="host-voice-row"><button type="button" id="voice-btn" class="voice-btn" hidden>🔊 안내 목소리 듣기</button></div>
-        <a class="host-cta" id="host-cta" href="https://www.daangn.com/kr/local-profile/nugsyw8qryb8/" target="_blank" rel="noopener noreferrer">
+        <a class="host-cta" id="host-cta" href="https://unjjal.com/p/premium?utm_source=japangi&utm_medium=referral&utm_campaign=result" target="_blank" rel="noopener noreferrer">
           <svg class="host-cta-seal" aria-hidden="true"><use href="#unjjal-seal"></use></svg>
-          <span class="host-cta-txt"><b>당근 채팅으로 자세한 상담 받기</b><small>당근 앱 → 운짤사주 → 채팅하기 → 생년월일 보내기</small></span>
+          <span class="host-cta-txt"><b>사주몰에서 100페이지 분석지 받기</b><small>운짤사주 사주몰 → 생년월일 넣고 주문 → 메일로 받기</small></span>
           <span class="host-cta-arr" aria-hidden="true">→</span>
         </a>
       </div>
@@ -2044,7 +2044,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = SajuEngine
 (function () {
   'use strict';
   var E = SajuEngine;
-  var REPORT_URL = 'https://www.daangn.com/kr/local-profile/nugsyw8qryb8/';
+  var REPORT_URL = 'https://unjjal.com/p/premium?utm_source=japangi&utm_medium=referral&utm_campaign=result';
+  var GUNGHAP_URL = 'https://unjjal.com/p/gunghap?utm_source=japangi&utm_medium=referral&utm_campaign=result';
+  function mallUrl(res) { return (res && res.type === 'couple') ? GUNGHAP_URL : REPORT_URL; }
   var SHARE_URL = (location.protocol === 'http:' || location.protocol === 'https:')
     ? location.href.split('#')[0] : REPORT_URL;
 
@@ -3480,8 +3482,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = SajuEngine
     return '<div class="blurred" aria-hidden="true">' + grid + detail + '</div>' +
       '<div class="lock-overlay"><div class="lock-icon" aria-hidden="true">🔒</div>' +
       '<p class="lock-title">월별 운세 · 상세 풀이는 여기부터</p>' +
-      '<p class="lock-sub">2027년 12개월 흐름과 100페이지 심층 풀이는 PDF 리포트에서 모두 볼 수 있어요. 당근 채팅으로 생년월일만 보내 주세요.</p>' +
-      '<a class="btn btn-primary cta-report" href="' + REPORT_URL + '" target="_blank" rel="noopener noreferrer">당근 채팅으로 100페이지 리포트 받기 <span class="arr" aria-hidden="true">→</span></a></div>';
+      '<p class="lock-sub">2027년 12개월 흐름과 100페이지 심층 풀이는 PDF 리포트에서 모두 볼 수 있어요. 사주몰에서 생년월일만 넣고 신청해 주세요.</p>' +
+      '<a class="btn btn-primary cta-report" href="' + mallUrl(res) + '" target="_blank" rel="noopener noreferrer">사주몰에서 100페이지 리포트 받기 <span class="arr" aria-hidden="true">→</span></a></div>';
   }
   function buildPage5(res) {
     var couple = res.type === 'couple';
@@ -3498,8 +3500,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = SajuEngine
       '<p class="cta-kicker">운짤사주 · 2027 정미년 심층 리포트</p>' +
       '<h2 class="cta-title">무료 자판기는 여기까지,<br>' + (couple ? '두 사람의 100페이지가 궁금하다면' : '내 사주 100페이지가 궁금하다면') + '</h2>' +
       '<ul class="cta-list">' + ctaList + '</ul>' +
-      '<a class="btn btn-primary cta-report" href="' + REPORT_URL + '" target="_blank" rel="noopener noreferrer">당근 채팅으로 100페이지 리포트 받기 <span class="arr" aria-hidden="true">→</span></a>' +
-      '<p class="cta-fine">당근 앱이 열리면 운짤사주 프로필 아래 <b>채팅하기</b>를 눌러 주세요 · 내 생년월일이 복사돼 있어 붙여넣기만 하면 돼요</p></section>' +
+      '<a class="btn btn-primary cta-report" href="' + mallUrl(res) + '" target="_blank" rel="noopener noreferrer">사주몰에서 100페이지 리포트 받기 <span class="arr" aria-hidden="true">→</span></a>' +
+      '<p class="cta-fine">운짤사주 사주몰이 열리면 <b>생년월일을 넣고 주문</b>해 주세요 · 내 생년월일이 복사돼 있어 붙여넣기만 하면 돼요</p></section>' +
       viralCardHTML(res) +
       '<div class="share-row">' +
       '<button type="button" id="share-btn" class="btn btn-gold">📋 결과 공유하기 (문구+링크 복사)</button>' +
@@ -3513,7 +3515,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = SajuEngine
      공유 문구
      ============================================================ */
   function shareTail() {
-    return ['', '👉 30초 무료 사주 뽑기: ' + SHARE_URL, '👉 당근 채팅으로 100페이지 리포트 상담: ' + REPORT_URL, '※ 참고용 콘텐츠예요.'];
+    return ['', '👉 30초 무료 사주 뽑기: ' + SHARE_URL, '👉 100페이지 사주 분석지 (운짤사주 사주몰): ' + REPORT_URL, '※ 참고용 콘텐츠예요.'];
   }
   function buildShareSingle(res) {
     var m = res.menu, c = res.chart, S = c.scores, ct = c.concernText, bw = bestWorst(c);
@@ -3889,11 +3891,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = SajuEngine
     document.body.appendChild(d); setTimeout(function(){ d.remove(); }, 3500);
   }
   document.addEventListener('click', function(ev){
-    var a = ev.target.closest && ev.target.closest('a[href*="daangn.com"]');
+    var a = ev.target.closest && ev.target.closest('a[href*="unjjal.com"]');
     if (!a) return;
     var text = info();
     try { if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text); } catch(e){}
-    toast('당근 앱이 열리면 [채팅하기]를 누르고 붙여넣기만 하세요! (내 정보가 복사됐어요)');
+    toast('사주몰 주문서에 붙여넣기만 하세요! (내 생년월일 정보가 복사됐어요)');
   }, true);
 })();
 </script>
