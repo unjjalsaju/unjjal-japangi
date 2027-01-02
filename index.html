@@ -9,8 +9,15 @@
 <title>운짤 사주자판기 | 2027 정미년 · 30초 무료 사주 뽑기</title>
 <meta name="description" content="버튼 몇 번 누르면 2027 정미년 무료 사주 리포트가 한지 영수증처럼 출력되는 운짤 사주자판기. 궁합·사업운·재물운·연애운·총운·대박·주의를 실제 생년월일 사주로 뽑아 5장 리포트로 읽어보세요.">
 <meta name="theme-color" content="#0B1513">
-<meta property="og:title" content="운짤 사주자판기 | 2027 정미년 · 30초 무료 사주 뽑기">
-<meta property="og:description" content="버튼 몇 번 누르면 2027 정미년 무료 사주 리포트가 한지 영수증처럼 출력돼요. 궁합부터 대박·주의까지 6가지 메뉴!">
+<meta property="og:title" content="내 2027년 좋은 달, 30초 만에 뽑아 보기 | 운짤 사주자판기">
+<meta property="og:description" content="생년월일만 넣으면 총운·궁합·재물운·연애운 결과지가 바로 나와요. 친구 생일 넣고 궁합 점수도 비교해 보세요.">
+<meta property="og:image" content="https://unjjal-japangi.vercel.app/og-2027-v1.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://unjjal-japangi.vercel.app/">
+<meta property="og:site_name" content="운짤사주">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://unjjal-japangi.vercel.app/og-2027-v1.jpg">
 <meta property="og:type" content="website">
 <style>
 /* ============================================================
@@ -3501,10 +3508,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = SajuEngine
       '<h2 class="cta-title">무료 자판기는 여기까지,<br>' + (couple ? '두 사람의 100페이지가 궁금하다면' : '내 사주 100페이지가 궁금하다면') + '</h2>' +
       '<ul class="cta-list">' + ctaList + '</ul>' +
       '<a class="btn btn-primary cta-report" href="' + mallUrl(res) + '" target="_blank" rel="noopener noreferrer">사주몰에서 100페이지 리포트 받기 <span class="arr" aria-hidden="true">→</span></a>' +
-      '<p class="cta-fine">운짤사주 사주몰이 열리면 <b>생년월일을 넣고 주문</b>해 주세요 · 내 생년월일이 복사돼 있어 붙여넣기만 하면 돼요</p></section>' +
+      '<p class="cta-fine">사주몰에서 <b>생년월일을 넣고 주문</b>하면 12시간 안에 메일로 받아요 · 내 생년월일이 복사돼 있어 붙여넣기만 하면 돼요</p></section>' +
+      '<section class="cta-card kakao-friend-card" style="margin-top:14px;padding:18px 16px;text-align:center">' +
+      '<p class="cta-kicker">카카오톡 채널 친구 혜택</p>' +
+      '<a class="btn btn-gold" href="https://pf.kakao.com/_efxkkX/friend" target="_blank" rel="noopener noreferrer">💬 카톡 채널 추가하고 3,000원 할인 쿠폰 받기</a>' +
+      '<p class="cta-fine">카카오톡에서 <b>운짤사주분석</b>을 검색해도 돼요</p></section>' +
       viralCardHTML(res) +
       '<div class="share-row">' +
-      '<button type="button" id="share-btn" class="btn btn-gold">📋 결과 공유하기 (문구+링크 복사)</button>' +
+      '<button type="button" id="share-btn" class="btn btn-gold">💬 카톡으로 내 결과 보내기</button>' +
       '<button type="button" id="again-btn" class="btn btn-ghost">🎰 다시 뽑기</button>' +
       '</div>' +
       '<p class="disclaimer">이 풀이는 전통 명리(사주)의 상징 체계를 바탕으로 한 <b>재미·참고용 콘텐츠</b>예요. 중요한 결정은 본인의 판단과 책임으로 하세요.<br>© 운짤사주</p>';
@@ -3515,32 +3526,25 @@ if (typeof module !== 'undefined' && module.exports) module.exports = SajuEngine
      공유 문구
      ============================================================ */
   function shareTail() {
-    return ['', '👉 30초 무료 사주 뽑기: ' + SHARE_URL, '👉 100페이지 사주 분석지 (운짤사주 사주몰): ' + REPORT_URL, '※ 참고용 콘텐츠예요.'];
+    return ['👉 ' + SHARE_URL];
   }
   function buildShareSingle(res) {
     var m = res.menu, c = res.chart, S = c.scores, ct = c.concernText, bw = bestWorst(c);
     var lines = [];
-    lines.push('🎰 운짤 사주자판기 — ' + m.emoji + ' ' + m.label);
-    lines.push('· 사주: ' + c.yearPillarStr + '년 ' + c.monthPillarStr + '월 ' + c.dayPillarStr + '일' + (c.hourPillarStr ? ' ' + c.hourPillarStr + '시' : '') + ' (' + c.dayStemHanja + ' ' + c.dayMaster.title + ')');
-    if (m.id === 'biz') lines.push('· 사업운 ' + res.score + '점: ' + bizLead(res.score));
-    else if (m.id === 'money') lines.push('· 재물운 ' + S.wealth + '점: ' + ct.lead);
-    else if (m.id === 'love') lines.push('· 연애운 ' + S.noble + '점: ' + ct.lead);
-    else if (m.id === 'total') lines.push('· 2027 총운 ' + res.score + '점: ' + c.headline.line);
-    else lines.push('· 대박 달 ' + bw.top3[0].month + '월 / 주의할 달 ' + bw.bottom3[0].month + '월');
-    lines.push('· 2027 4대 운세: 재물 ' + S.wealth + ' · 문서 ' + S.document + ' · 귀인 ' + S.noble + ' · 안정 ' + S.stability);
-    lines.push('· 힘이 되는 달 ' + bw.best.month + '월 / 주의할 달 ' + bw.worst.month + '월');
+    if (m.id === 'biz') { lines.push('🎰 내 2027 사업운 ' + res.score + '점 나왔어!'); lines.push(bizLead(res.score)); }
+    else if (m.id === 'money') { lines.push('🎰 내 2027 재물운 ' + S.wealth + '점 나왔어!'); lines.push(ct.lead); }
+    else if (m.id === 'love') { lines.push('🎰 내 2027 연애운 ' + S.noble + '점 나왔어!'); lines.push(ct.lead); }
+    else if (m.id === 'total') { lines.push('🎰 내 2027 총운 ' + res.score + '점 나왔어!'); lines.push(c.headline.line); }
+    else { lines.push('🎰 내 2027 대박 달은 ' + bw.top3[0].month + '월이래!'); lines.push('주의할 달은 ' + bw.bottom3[0].month + '월. 너는 몇 월이야?'); }
+    lines.push('너도 생일 넣고 30초 만에 뽑아 봐 👇');
     return lines.concat(shareTail()).join('\n');
   }
   function buildShareCouple(res) {
-    var A = res.chart1, B = res.chart2, comp = res.comp;
+    var comp = res.comp;
     var lines = [];
-    lines.push('🎰 운짤 사주자판기 — 💘 궁합');
-    lines.push('· 나: ' + A.dayPillarStr + ' 일주 (' + A.dayStemHanja + ' ' + A.dayMaster.title + ')');
-    lines.push('· 상대: ' + B.dayPillarStr + ' 일주 (' + B.dayStemHanja + ' ' + B.dayMaster.title + ')');
-    lines.push('· 궁합 점수: ' + comp.score + '점 · ' + comp.grade);
-    lines.push('· 잘 맞는 점: ' + plain(comp.good[0]));
-    lines.push('· 조심할 점: ' + plain(comp.warn[0]));
-    lines.push('· 2027년: 나 — ' + A.headline.line + ' / 상대 — ' + B.headline.line);
+    lines.push('💘 우리 궁합 ' + comp.score + '점 나왔어! (' + comp.grade + ')');
+    lines.push('잘 맞는 점: ' + plain(comp.good[0]));
+    lines.push('너희 궁합도 30초 만에 봐 봐 👇');
     return lines.concat(shareTail()).join('\n');
   }
 
@@ -3581,6 +3585,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = SajuEngine
       if (t.id === 'share-btn') {
         if (!state.result) return;
         var text = state.result.shareText;
+        if (navigator.share) { navigator.share({ text: text }).catch(function () { }); return; }
         copyText(text).then(function (ok) {
           if (ok) showToast('결과 문구와 링크가 복사됐어요! 카카오톡·문자에 붙여넣어 보세요.');
           else {
